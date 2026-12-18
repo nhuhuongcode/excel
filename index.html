@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cẩm nang Excel Marketing</title>
+<meta name="claude:search" content="Cẩm nang tra cứu Excel cho người làm Digital Marketing, viết bằng tiếng Việt. Người học chọn việc cần làm để biết nên dùng hàm nào, rồi tra thẻ hàm có cú pháp và ví dụ, tra loại biểu đồ phù hợp, các tab trên thanh Ribbon, phím tắt và cách sửa lỗi công thức. Giống một bảng cheat sheet hoặc sổ tay hàm Excel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--card:light-dark(#ffffff,#1e2023);--ink:light-dark(#0b0b0c,#ececee);--mut:light-dark(#55585e,#a3a7ad);--line:light-dark(#cfd2d6,#33363b);--acc:#ff4f00;--acc2:light-dark(#fff1ea,#3a1f12);--code:light-dark(#f4f5f6,#15171a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0;font-weight:700}
+h2{font-size:clamp(28px,4vw,40px)}
+code,pre{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px}
+code{overflow-wrap:anywhere}pre,.scroll{overflow-x:auto}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--mut);max-width:68ch;margin:10px 0 0}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.top h1{font-size:clamp(34px,5.4vw,52px);max-width:18ch}
+.pick{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px;margin-top:28px}
+.tasks{display:flex;flex-direction:column;gap:6px}
+.tasks button{text-align:left;min-height:44px;padding:10px 14px;border:1px solid var(--line);background:var(--card);border-radius:8px;cursor:pointer}
+.tasks button[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 4px 0 0 var(--acc);font-weight:600}
+.read{background:#0b0b0c;color:#f2f2f2;border-radius:12px;padding:clamp(20px,3vw,36px);display:flex;flex-direction:column;gap:14px}
+.read .q{color:#a3a7ad;font-size:15px}
+.read .fn{font-size:clamp(34px,5vw,56px);font-weight:700;color:var(--acc);line-height:1}
+.read pre{background:#1d1f22;color:#fff;padding:14px;border-radius:8px;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.read p{margin:0}
+.read .alt{color:#c9ccd1;font-size:15px}
+.read a{color:var(--acc);font-weight:600}
+.nav{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:26px;font-weight:600}
+.nav a{color:var(--ink);text-decoration-color:var(--acc);text-underline-offset:4px}
+.note{font-size:14px;color:var(--mut);margin-top:16px}
+@media(max-width:760px){.pick{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band top"><div class="wrap">
+<h1>Cẩm nang Excel cho Digital Marketing</h1>
+<p class="lead">Thẻ chi tiết của từng hàm, cách chọn biểu đồ, các tab trên thanh công cụ, phím tắt và cách sửa lỗi công thức. Cuối trang có phần chọn việc cần làm để biết nên dùng hàm hay công cụ nào.</p>
+<nav class="nav" aria-label="Mục lục"><a href="#ham">Các hàm</a><a href="#bieudo">Chọn biểu đồ</a><a href="#ribbon">Thanh công cụ</a><a href="#phimtat">Phím tắt</a><a href="#loi">Lỗi thường gặp</a><a href="#viec">Tôi cần làm gì?</a></nav>
+<p class="note">Ví dụ dùng dữ liệu khóa học: sheet "Du lieu tho" (A: Ngày, B: Mã chiến dịch, D: Kênh, F: Chi phí, J: Đơn hàng) và sheet DM_ChienDich. Công thức viết dấu phẩy; nếu Excel báo lỗi cú pháp, máy bạn dùng dấu chấm phẩy (;) theo cài đặt vùng.</p>
+</div></header>
+
+<style>
+#ham{background:var(--card)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 18px;align-items:center}
+.tools input{font-size:16px;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);flex:1 1 240px;max-width:360px}
+.chip{min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px}
+.fc{border:1px solid var(--line);border-radius:10px;padding:18px;background:var(--bg);display:flex;flex-direction:column;gap:8px}
+.fc.hit{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.fc h3{font-size:22px;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.fc h3 span{font-size:13px;font-weight:500;color:var(--mut);white-space:nowrap}
+.fc p{margin:0;font-size:15px}
+.fc b{font-weight:600}
+.fc pre{margin:0;background:var(--code);padding:10px 12px;border-radius:6px;white-space:pre-wrap;overflow-wrap:anywhere}
+.fc .w{color:var(--mut)}
+.fc .g{font-size:13px;color:var(--acc);font-weight:600}
+.empty{color:var(--mut)}
+</style>
+<section class="band" id="ham"><div class="wrap">
+<h2>Các hàm cần biết, nhóm theo việc cần làm</h2>
+<p class="lead">Mỗi thẻ có 4 phần: dùng khi nào, cú pháp, ví dụ marketing và lỗi hay gặp. Số buổi ở góc thẻ là buổi học dạy kỹ hàm đó.</p>
+<div class="tools"><input id="q" type="search" placeholder="Tìm hàm hoặc việc cần làm, ví dụ: tra cứu, khoảng trắng" aria-label="Tìm hàm"><div id="chips" style="display:flex;flex-wrap:wrap;gap:8px"></div></div>
+<div class="grid" id="cards"></div>
+</div></section>
+
+<style>
+.cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px;margin-top:24px}
+.cc{background:var(--card);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:8px;border:1px solid var(--line)}
+.cc svg{width:100%;height:96px;background:var(--bg);border-radius:6px}
+.cc h3{font-size:20px}
+.cc p{margin:0;font-size:15px}
+.cc .x{color:var(--mut);font-size:14px}
+.cc .bad{border-color:var(--line);opacity:.95}
+.cc .bad h3{color:var(--mut)}
+</style>
+<section class="band" id="bieudo"><div class="wrap">
+<h2>Chọn biểu đồ theo câu hỏi bạn muốn trả lời</h2>
+<p class="lead">Trước khi vẽ, tự hỏi: mình đang so sánh, xem xu hướng, xem cơ cấu hay xem lịch? Câu trả lời quyết định loại biểu đồ. Tất cả nằm ở tab Insert, nhóm Charts.</p>
+<div class="cg" id="charts"></div>
+</div></section>
+
+<style>
+#ribbon{background:var(--card)}
+.tabs{display:flex;flex-wrap:wrap;gap:0;border-bottom:2px solid var(--line);margin-top:24px}
+.tabs button{min-height:44px;padding:8px 16px;border:0;background:transparent;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;font-weight:500}
+.tabs button[aria-selected=true]{border-bottom-color:var(--acc);font-weight:700}
+.panel{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:24px;padding-top:22px}
+.panel .when{font-size:20px;font-weight:600;line-height:1.35}
+.panel .gs{color:var(--mut);font-size:15px;margin-top:12px}
+.btns{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:10px}
+.btn{border:1px solid var(--line);border-radius:8px;padding:12px 14px;background:var(--bg)}
+.btn b{display:block}
+.btn span{font-size:14px;color:var(--mut)}
+@media(max-width:760px){.panel{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="ribbon"><div class="wrap">
+<h2>Khi nào cần tab nào trên thanh công cụ</h2>
+<p class="lead">Thanh Ribbon của Excel chia theo việc: định dạng ở Home, chèn ở Insert, công thức ở Formulas, xử lý dữ liệu ở Data. Chọn một tab để xem các nút hay dùng nhất.</p>
+<div class="tabs" id="tabs" role="tablist"></div>
+<div class="panel" id="panel" role="tabpanel"></div>
+</div></section>
+
+<style>
+table{border-collapse:collapse;width:100%;margin-top:22px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mut);font-weight:600}
+kbd{font-family:"JetBrains Mono",monospace;font-size:13px;background:var(--card);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:2px 6px;white-space:nowrap}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.err td:first-child{font-family:"JetBrains Mono",monospace;font-weight:600;color:var(--acc);white-space:nowrap}
+</style>
+<section class="band"><div class="wrap two">
+<div id="phimtat"><h2>Phím tắt đáng học</h2>
+<table class="stack"><thead><tr><th>Phím</th><th>Tác dụng</th></tr></thead><tbody id="keys"></tbody></table></div>
+<div id="loi"><h2>Lỗi thường gặp và cách sửa</h2>
+<table class="stack err"><thead><tr><th>Lỗi</th><th>Nguyên nhân</th><th>Cách sửa</th></tr></thead><tbody id="errs"></tbody></table></div>
+</div></section>
+
+<section class="band" id="viec" style="background:var(--card)"><div class="wrap">
+<h2>Tôi cần làm gì?</h2>
+<p class="lead">Chọn việc bạn cần làm, cẩm nang sẽ chỉ ra nên dùng hàm hay công cụ nào, kèm công thức mẫu và cách làm khác.</p>
+<div class="pick">
+<div class="tasks" id="tasks" role="group" aria-label="Việc cần làm"></div>
+<div class="read" id="read" aria-live="polite"><p class="q" id="rq"></p><div class="fn" id="rfn"></div><pre id="rf"></pre><p id="rw"></p><p class="alt" id="ra"></p><a id="rl" href="#ham">Xem thẻ hàm chi tiết</a></div>
+</div>
+</div></section>
+<style>
+#viec .tasks button{background:var(--bg)}
+footer{background:#0b0b0c;color:#c9ccd1;font-size:15px}
+footer b{color:#fff}
+footer .flow{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+footer .flow span{background:#1d1f22;border-radius:6px;padding:8px 12px}
+footer .flow span:nth-child(odd){color:#fff}
+footer .flow i{font-style:normal;color:var(--acc);align-self:center}
+</style>
+<footer class="band"><div class="wrap">
+<b>Quy trình làm báo cáo, áp dụng mọi lần</b>
+<div class="flow"><span>Nhận dữ liệu thô</span><i>→</i><span>Làm sạch: TRIM, VALUE, Remove Duplicates</span><i>→</i><span>Chuyển thành Table</span><i>→</i><span>Tính toán: SUMIFS, IF, VLOOKUP</span><i>→</i><span>Tổng hợp: Pivot Table</span><i>→</i><span>Biểu đồ và trình bày</span><i>→</i><span>Xuất PDF</span></div>
+</div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const tasks=[
+["Tính tổng chi phí của một kênh hoặc một giai đoạn","SUMIFS",'=SUMIFS(F:F, D:D, "TikTok")\n=SUMIFS(F:F, A:A, ">="&B5, A:A, "<="&C5)',"Cộng cột Chi phí, chỉ lấy những dòng thỏa điều kiện. Dòng thứ hai tính thực chi theo khoảng ngày của giai đoạn.","Cần tổng theo nhiều chiều cùng lúc (kênh × tuần)? Dùng Pivot Table.","f-SUMIFS"],
+["Lấy tên chiến dịch chuẩn từ mã chiến dịch","VLOOKUP",'=VLOOKUP(B2, DM_ChienDich!$A$2:$E$6, 2, FALSE)',"Tìm mã ở cột B trong cột đầu của bảng danh mục, trả về cột thứ 2 (Tên chiến dịch chuẩn). FALSE nghĩa là dò chính xác.","Ra #N/A? Kiểm tra mã có khoảng trắng thừa, sửa bằng TRIM(B2).","f-VLOOKUP"],
+["Đánh dấu giai đoạn vượt ngân sách","IF",'=IF(F5>D5, "Vượt ngân sách", "Trong ngân sách")',"So sánh Thực chi (F5) với Ngân sách (D5) và trả về một trong hai chữ.","Muốn tô đỏ thay vì ghi chữ? Dùng Conditional Formatting ở tab Home.","f-IF"],
+["Bỏ khoảng trắng thừa trong tên kênh, mã","TRIM",'=TRIM(D2)',"Xóa khoảng trắng ở đầu, cuối và khoảng trắng đôi ở giữa. Làm ở cột phụ rồi Copy, Paste Values đè lên cột gốc.","Thêm CLEAN nếu dữ liệu copy từ web: =TRIM(CLEAN(D2)).","f-TRIM"],
+["Đổi chi phí \"113000đ\" hoặc \"13.000\" thành số","VALUE + SUBSTITUTE",'=VALUE(SUBSTITUTE(SUBSTITUTE(F2, "đ", ""), ".", ""))',"Bỏ chữ đ và dấu chấm, rồi đổi chuỗi còn lại thành số để SUM cộng được.","Ít ô thì có thể dùng Data > Text to Columns > Finish để Excel tự đổi.","f-VALUE"],
+["Đếm số ngày có đơn của kênh Meta","COUNTIFS",'=COUNTIFS(D:D, "Meta", J:J, ">0")',"Đếm số dòng thỏa cả hai điều kiện: kênh là Meta và Đơn hàng lớn hơn 0.","Chỉ cần đếm dòng không trống thì dùng COUNTA.","f-COUNTIFS"],
+["Tính số ngày chạy của một chiến dịch","Phép trừ ngày",'=E2 - D2 + 1',"Ngày trong Excel là số, nên ngày kết thúc trừ ngày bắt đầu ra số ngày. Cộng 1 để tính cả ngày đầu.","Kết quả hiện dạng ngày? Đổi định dạng ô về General.","f-TRU"],
+["Ẩn lỗi #N/A, #DIV/0! trong báo cáo","IFERROR",'=IFERROR(VLOOKUP(B2, DM!$A:$B, 2, FALSE), "Không có mã")\n=IFERROR(F2/J2, 0)',"Nếu công thức bên trong lỗi thì trả về giá trị thay thế, không lỗi thì giữ kết quả.","Chỉ bọc IFERROR sau khi đã hiểu vì sao lỗi, nếu không sẽ che mất dữ liệu sai.","f-IFERROR"],
+["Lấy danh sách kênh không trùng","UNIQUE",'=UNIQUE(D2:D273)',"Trả về danh sách mỗi kênh một lần, tự cập nhật khi dữ liệu đổi. Có ở Excel 365/2021 và Google Sheets.","Excel cũ: copy cột ra chỗ khác rồi Data > Remove Duplicates.","f-UNIQUE"],
+["Tổng hợp nhanh chi phí, đơn theo kênh và tuần","Pivot Table","Insert > PivotTable\nRows: Kênh · Columns: Ngày (nhóm theo tuần) · Values: Sum of Chi phí","Không cần công thức: kéo thả trường vào 4 ô để có bảng tổng hợp, đổi góc nhìn trong vài giây.","Dữ liệu nguồn nên là Table để bấm Refresh là cập nhật.","r-Insert"]
+];
+
+const F=[
+["Tính toán","SUM","Cần tổng một cột hoặc một vùng.","=SUM(F2:F273)","Tổng chi phí quảng cáo cả chiến dịch.","Ô số đang ở dạng chữ bị bỏ qua, tổng sẽ thiếu mà không báo lỗi.",1],
+["Tính toán","AVERAGE","Cần giá trị trung bình.","=AVERAGE(F2:F273)","Chi phí trung bình mỗi dòng/ngày.","Ô trống bị bỏ qua nhưng ô bằng 0 vẫn được tính.",1],
+["Tính toán","MIN, MAX","Tìm giá trị nhỏ nhất, lớn nhất.","=MAX(F2:F273)","Ngày chi tiêu cao nhất.","Muốn biết đó là ngày nào thì kết hợp INDEX/MATCH hoặc sắp xếp.",1],
+["Tính toán","COUNT, COUNTA","COUNT đếm ô chứa số; COUNTA đếm ô không trống.","=COUNTA(B2:B273)","Đếm số dòng dữ liệu sau khi làm sạch.","COUNT bỏ qua số dạng chữ, nên COUNT ít hơn COUNTA là dấu hiệu dữ liệu bẩn.",1],
+["Tính toán","ROUND","Làm tròn kết quả phép chia.","=ROUND(F2/J2, 0)","CPA làm tròn đến đồng.","Định dạng ô chỉ làm tròn khi hiển thị; ROUND làm tròn giá trị thật.",2],
+["Điều kiện","IF","Kết quả phụ thuộc một điều kiện đúng hay sai.",'=IF(F5>D5, "Vượt", "Trong ngân sách")',"Đánh giá từng giai đoạn ngân sách.","Chữ trong công thức phải nằm trong ngoặc kép.",2],
+["Điều kiện","AND, OR","Gộp nhiều điều kiện: AND cần tất cả đúng, OR chỉ cần một.",'=IF(AND(J2>0, F2/J2<50000), "Tốt", "Xem lại")',"Chiến dịch có đơn và CPA dưới 50.000đ.","AND/OR chỉ trả về TRUE/FALSE, nên thường đặt trong IF.",2],
+["Điều kiện","IFS","Xếp loại nhiều mức, thay cho IF lồng nhiều tầng.",'=IFS(K2<30000, "Tốt", K2<60000, "Trung bình", TRUE, "Kém")',"Xếp loại chiến dịch theo CPA.","Có từ Excel 2019. Điều kiện xét từ trên xuống, dừng ở điều kiện đúng đầu tiên.",2],
+["Điều kiện","IFERROR","Thay lỗi bằng giá trị dễ đọc.","=IFERROR(F2/J2, 0)","CPA của ngày không có đơn hiện 0 thay vì #DIV/0!.","Đừng dùng để che lỗi chưa hiểu nguyên nhân.",3],
+["Tổng hợp có điều kiện","SUMIF","Tổng theo một điều kiện.",'=SUMIF(D:D, "TikTok", F:F)',"Tổng chi phí kênh TikTok.","Thứ tự đối số khác SUMIFS: vùng điều kiện, điều kiện, vùng cần cộng.",2],
+["Tổng hợp có điều kiện","SUMIFS","Tổng theo một hoặc nhiều điều kiện, kể cả khoảng ngày.",'=SUMIFS(F:F, A:A, ">="&B5, A:A, "<="&C5)',"Thực chi của giai đoạn từ ngày B5 đến ngày C5.","Ngày dạng chữ không được cộng; đổi về dạng ngày trước. Dấu so sánh đặt trong ngoặc kép và nối bằng &.",2],
+["Tổng hợp có điều kiện","COUNTIFS","Đếm số dòng thỏa nhiều điều kiện.",'=COUNTIFS(D:D, "Meta", J:J, ">0")',"Số ngày Meta có đơn.","Muốn đếm theo một điều kiện thì COUNTIF.",2],
+["Tổng hợp có điều kiện","AVERAGEIFS","Trung bình có điều kiện.",'=AVERAGEIFS(F:F, D:D, "TikTok", A:A, ">="&DATE(2027,1,1))',"Chi phí trung bình mỗi dòng của TikTok từ tháng 1.","Báo #DIV/0! nếu không có dòng nào thỏa điều kiện.",2],
+["Tra cứu","VLOOKUP","Có mã, cần lấy thông tin ở bảng khác; bảng dò xếp theo cột, mã nằm ở cột đầu tiên.","=VLOOKUP(B2, DM_ChienDich!$A$2:$E$6, 2, FALSE)","Lấy tên chiến dịch chuẩn từ mã chiến dịch.","Luôn cố định bảng dò bằng $ (phím F4). FALSE là dò chính xác. Chỉ trả về cột bên phải cột mã.",3],
+["Tra cứu","VLOOKUP dò gần đúng","Xếp bậc theo khoảng giá trị.","=VLOOKUP(H2, $M$2:$N$5, 2, TRUE)","Bậc hoa hồng KOC theo doanh số (0 / 10tr / 30tr / 50tr).","Cột đầu bảng dò phải sắp tăng dần và bắt đầu từ mức thấp nhất.",3],
+["Tra cứu","HLOOKUP","Giống VLOOKUP nhưng bảng dò nằm ngang, tiêu đề ở hàng đầu.",'=HLOOKUP("T1", $B$1:$M$3, 2, FALSE)',"Lấy chỉ tiêu tháng 1 từ bảng chỉ tiêu xếp theo hàng.","Số thứ tự là số hàng, không phải số cột.",3],
+["Tra cứu","XLOOKUP","Bản hiện đại của VLOOKUP: dò được sang trái, không phải đếm cột, có sẵn giá trị khi không tìm thấy.",'=XLOOKUP(B2, DM!A:A, DM!B:B, "Không có mã")',"Tra tên chiến dịch, tự ghi \"Không có mã\" nếu thiếu.","Chỉ có ở Excel 2021/365 và Google Sheets.",3],
+["Tra cứu","INDEX + MATCH","Tra cứu chạy được trên mọi phiên bản Excel, dò được cả bên trái.","=INDEX(DM!B:B, MATCH(B2, DM!A:A, 0))","Thay VLOOKUP khi cột cần lấy nằm bên trái cột mã.","Số 0 trong MATCH là dò chính xác.",3],
+["Ngày tháng","Trừ ngày","Tính số ngày giữa hai mốc.","=E2 - D2 + 1","Số ngày chạy chiến dịch, tính cả ngày đầu.","Kết quả hiện dạng ngày thì đổi định dạng ô về General.",2],
+["Ngày tháng","TODAY","Lấy ngày hôm nay, tự đổi mỗi ngày.","=C5 - TODAY()","Số ngày còn lại của giai đoạn.","Không dùng để ghi ngày cố định vì mở file hôm khác sẽ đổi.",2],
+["Ngày tháng","DATE","Tạo ngày từ năm, tháng, ngày.","=DATE(2027, 1, 16)","Mốc bắt đầu giai đoạn trong điều kiện SUMIFS.","An toàn hơn gõ \"16/01/2027\" vì không phụ thuộc định dạng ngày của máy.",2],
+["Ngày tháng","DAY, MONTH, YEAR","Tách ngày, tháng, năm từ một ô ngày.","=MONTH(A2)","Thêm cột Tháng để tổng hợp theo tháng.","Ô nguồn phải là ngày thật, không phải chữ.",2],
+["Ngày tháng","WEEKDAY","Biết ngày đó là thứ mấy.","=WEEKDAY(A2, 2)","So sánh chi phí ngày thường và cuối tuần (6, 7 là thứ Bảy, Chủ nhật).","Tham số 2 nghĩa là thứ Hai = 1.",2],
+["Ngày tháng","TEXT","Hiển thị số hoặc ngày theo mẫu, ví dụ để ghép vào tiêu đề.",'=TEXT(A2, "dd/mm")',"Nhãn \"26/12 – 15/01\" cho biểu đồ Gantt.","Kết quả là chữ, không dùng để tính tiếp được.",2],
+["Ngày tháng","DATE + LEFT/MID/RIGHT","Đổi ngày dạng chữ \"2026-12-26\" thành ngày thật.","=DATE(LEFT(A2,4), MID(A2,6,2), RIGHT(A2,2))","Làm sạch cột Ngày trong file xuất từ hệ thống.","Kiểu \"26/12/2026\" dạng chữ: =DATE(RIGHT(A2,4), MID(A2,4,2), LEFT(A2,2)).",1],
+["Làm sạch chuỗi","TRIM","Xóa khoảng trắng thừa đầu, cuối, giữa.","=TRIM(B2)","Sửa mã \"TT_ADS \" để VLOOKUP không ra #N/A.","Làm ở cột phụ, rồi Paste Values đè lên cột gốc.",1],
+["Làm sạch chuỗi","CLEAN","Xóa ký tự ẩn khi copy từ web, email.","=TRIM(CLEAN(C2))","Tên chiến dịch copy từ trình duyệt.","Thường đi cùng TRIM.",4],
+["Làm sạch chuỗi","PROPER, UPPER, LOWER","Đổi kiểu chữ hoa, thường.","=PROPER(D2)","\"tiktok\" thành \"Tiktok\".","PROPER không biết tên riêng như \"TikTok\"; dùng SUBSTITUTE hoặc Find & Replace.",4],
+["Làm sạch chuỗi","LEFT, RIGHT, MID","Cắt lấy một phần chuỗi theo vị trí.","=LEFT(B2, 2)","Lấy \"TT\" từ mã \"TT_ADS\".","Kết quả là chữ kể cả khi trông như số; bọc VALUE nếu cần tính.",4],
+["Làm sạch chuỗi","FIND, LEN","Tìm vị trí một ký tự, đếm độ dài chuỗi.",'=LEFT(B2, FIND("_", B2) - 1)',"Tách phần trước dấu _ dù mã dài ngắn khác nhau.","FIND phân biệt hoa thường; SEARCH thì không.",4],
+["Làm sạch chuỗi","SUBSTITUTE","Thay một đoạn chữ bằng đoạn khác.",'=SUBSTITUTE(D2, "Facebook", "Meta")',"Thống nhất tên kênh.","Thay nhiều kiểu cùng lúc thì lồng nhiều SUBSTITUTE, hoặc dùng Find & Replace (Ctrl + H).",4],
+["Làm sạch chuỗi","VALUE","Đổi số dạng chữ thành số thật.",'=VALUE(SUBSTITUTE(F2, "đ", ""))',"Đổi \"113000đ\" thành 113000.","Dấu hiệu số dạng chữ: căn trái, có tam giác xanh ở góc ô.",1],
+["Làm sạch chuỗi","Dấu &, CONCAT","Ghép nhiều ô thành một chuỗi.",'=B2 & " - " & E2',"Tạo nhãn \"MT_DN - Nhóm bạn 18-30\".","Ghép số có định dạng thì dùng TEXT: \"Chi \" & TEXT(F2, \"#,##0\") & \"đ\".",4],
+["Lọc động","FILTER","Lấy ra các dòng thỏa điều kiện, tự cập nhật.",'=FILTER(A2:J273, D2:D273="TikTok")',"Bảng riêng chỉ gồm dữ liệu TikTok.","Excel 365/2021 và Google Sheets. Vùng kết quả phải trống, nếu không sẽ báo #SPILL!.",4],
+["Lọc động","UNIQUE, SORT","Danh sách không trùng, sắp xếp sẵn.","=SORT(UNIQUE(D2:D273))","Danh sách kênh để làm dropdown hoặc bảng tổng hợp.","Excel cũ: dùng Remove Duplicates và Sort ở tab Data.",4],
+["Lọc động","SUBTOTAL","Tổng, đếm chỉ các dòng đang hiện sau khi lọc.","=SUBTOTAL(9, F2:F273)","Lọc kênh Meta là thấy ngay tổng chi phí Meta.","Số 9 là SUM, 1 là AVERAGE, 3 là COUNTA.",4]
+];
+
+const C=[
+["Cột đứng (Column)","So sánh giá trị giữa vài hạng mục.","Ngân sách theo 4 giai đoạn, chi phí theo kênh.","Insert > Column > Clustered Column",'<rect x="14" y="40" width="16" height="44" class="a"/><rect x="40" y="52" width="16" height="32"/><rect x="66" y="18" width="16" height="66" class="a"/><rect x="92" y="60" width="16" height="24"/>'],
+["Thanh ngang (Bar)","Xếp hạng, hoặc tên hạng mục dài.","Xếp hạng 10 chiến dịch theo chi phí.","Insert > Bar > Clustered Bar; sắp dữ liệu trước khi vẽ",'<rect x="12" y="12" width="96" height="12" class="a"/><rect x="12" y="30" width="74" height="12"/><rect x="12" y="48" width="56" height="12"/><rect x="12" y="66" width="34" height="12"/>'],
+["Đường (Line)","Xu hướng theo thời gian, nhiều điểm liên tiếp.","Chi phí và đơn hàng theo ngày.","Insert > Line; trục ngang phải là ngày thật",'<polyline points="10,70 26,58 42,62 58,40 74,46 90,24 110,30" fill="none" stroke-width="3" class="s"/>'],
+["Kết hợp cột + đường (Combo)","Hai đại lượng khác đơn vị trên cùng một trục thời gian.","Chi phí (cột, đồng) và CPA (đường, trục phụ).","Insert > Combo > Clustered Column - Line on Secondary Axis",'<rect x="14" y="50" width="12" height="34"/><rect x="36" y="40" width="12" height="44"/><rect x="58" y="56" width="12" height="28"/><rect x="80" y="30" width="12" height="54"/><polyline points="20,30 42,40 64,20 86,44 104,36" fill="none" stroke-width="3" class="s"/>'],
+["Cột chồng (Stacked Column)","Tổng thay đổi thế nào và mỗi phần đóng góp bao nhiêu.","Chi phí mỗi tuần, chia theo kênh.","Insert > Column > Stacked Column",'<rect x="16" y="44" width="18" height="40"/><rect x="16" y="28" width="18" height="16" class="a"/><rect x="50" y="36" width="18" height="48"/><rect x="50" y="16" width="18" height="20" class="a"/><rect x="84" y="50" width="18" height="34"/><rect x="84" y="36" width="18" height="14" class="a"/>'],
+["Tròn, vành khuyên (Pie, Doughnut)","Tỉ trọng của tối đa 4–5 phần tại một thời điểm.","Cơ cấu ngân sách Marketing 35 triệu.","Insert > Pie; thêm nhãn phần trăm, bỏ chú thích",'<circle cx="60" cy="48" r="28" fill="none" stroke-width="16" class="t"/><circle cx="60" cy="48" r="28" fill="none" stroke-width="16" stroke-dasharray="70 200" transform="rotate(-90 60 48)" class="s"/>'],
+["Gantt (lịch chạy)","Xem các chiến dịch chạy từ ngày nào đến ngày nào, chồng lấn ra sao.","Lịch chạy 4 chiến dịch quảng cáo như báo cáo mẫu.","Insert > Bar > Stacked Bar; chuỗi 1 = số ngày từ mốc đến ngày bắt đầu, đặt No Fill; chuỗi 2 = số ngày chạy",'<rect x="20" y="14" width="40" height="12" class="a"/><rect x="20" y="32" width="40" height="12" class="a"/><rect x="50" y="50" width="58" height="12" class="a"/><rect x="58" y="68" width="50" height="12" class="a"/>'],
+["Phễu (Funnel)","Số lượng rơi rụng qua từng bước.","Hiển thị → Nhấp → Tin nhắn → Đơn.","Insert > Funnel (Excel 2019/365)",'<rect x="10" y="10" width="100" height="14" class="a"/><rect x="28" y="30" width="64" height="14"/><rect x="42" y="50" width="36" height="14"/><rect x="52" y="70" width="16" height="14" class="a"/>'],
+["Thác nước (Waterfall)","Từ một con số đi đến con số khác qua từng khoản tăng, giảm.","Từ ngân sách 10 triệu đến thực chi qua từng giai đoạn.","Insert > Waterfall (Excel 2016/365)",'<rect x="10" y="20" width="16" height="64"/><rect x="32" y="12" width="16" height="8" class="a"/><rect x="54" y="12" width="16" height="12"/><rect x="76" y="24" width="16" height="10" class="a"/><rect x="98" y="26" width="16" height="58"/>'],
+["Phân tán (Scatter)","Hai đại lượng có liên quan với nhau không.","Chi phí mỗi ngày so với số đơn: tiêu nhiều có ra nhiều đơn không.","Insert > Scatter; thêm Trendline",'<g class="d"><circle cx="20" cy="70" r="4"/><circle cx="34" cy="60" r="4"/><circle cx="48" cy="62" r="4"/><circle cx="60" cy="44" r="4"/><circle cx="76" cy="40" r="4"/><circle cx="90" cy="26" r="4"/><circle cx="104" cy="22" r="4"/></g>'],
+["Sparkline","Xu hướng nhỏ nằm ngay trong một ô, cạnh từng dòng.","Xu hướng chi phí 30 ngày cạnh mỗi chiến dịch.","Insert > Sparklines > Line",'<polyline points="10,52 20,46 30,50 40,38 50,42 60,30 70,36 80,26 90,32 110,22" fill="none" stroke-width="2" class="s"/><line x1="10" y1="70" x2="110" y2="70" stroke-width="1" class="t"/>'],
+["Nên tránh","Biểu đồ 3D, tròn quá 5 lát, đường cho dữ liệu không theo thời gian, hai trục không ghi đơn vị.","Ba lỗi khiến người xem đọc sai số liệu nhanh nhất.","Mỗi biểu đồ cần: tiêu đề nói kết luận, đơn vị, nhãn số liệu khi cần",'<circle cx="60" cy="48" r="30" fill="none" stroke-width="5" class="s"/><line x1="38" y1="26" x2="82" y2="70" stroke-width="5" class="s"/>']
+];
+
+const R=[
+["Home","Định dạng và làm sạch nhanh: font, căn lề, định dạng số tiền và ngày, tô màu có điều kiện, tìm và thay thế.",[["Number Format","#,##0 cho tiền, dd/mm/yyyy cho ngày"],["Conditional Formatting","Tô đỏ CPA vượt ngưỡng, Top 10, Data Bars, tìm trùng"],["Format as Table","Biến vùng dữ liệu thành Table có màu xen kẽ"],["Find & Select > Replace","Thay \"Facebook\" thành \"Meta\" hàng loạt (Ctrl + H)"],["Sort & Filter","Sắp xếp, lọc nhanh"],["Merge & Center","Chỉ dùng cho tiêu đề, không gộp ô trong vùng dữ liệu"]],"Google Sheets: Format > Number, Format > Conditional formatting."],
+["Insert","Thêm thứ mới vào sheet: Table, Pivot Table, biểu đồ, Slicer, Sparkline, hình.",[["Table (Ctrl + T)","Dữ liệu tự mở rộng, công thức tự điền xuống"],["PivotTable","Tổng hợp theo kênh, tuần, giai đoạn không cần công thức"],["Recommended Charts","Excel gợi ý loại biểu đồ hợp dữ liệu"],["Charts","Column, Bar, Line, Combo, Pie, Waterfall, Funnel"],["Slicer","Nút bấm lọc cho Table và Pivot"],["Sparklines","Biểu đồ nhỏ trong ô"]],"Google Sheets: Insert > Chart, Insert > Pivot table."],
+["Page Layout","Chuẩn bị in hoặc xuất PDF: hướng giấy, lề, vùng in, vừa một trang.",[["Orientation","Landscape cho báo cáo ngang"],["Print Area","Chọn đúng vùng báo cáo để in"],["Scale to Fit","Width: 1 page để không bị cắt cột"],["Gridlines > View","Bỏ tích để báo cáo gọn"],["Print Titles","Lặp lại dòng tiêu đề ở mỗi trang"]],"Google Sheets: File > Print, chọn Fit to width."],
+["Formulas","Tìm và kiểm tra công thức: thư viện hàm, đặt tên vùng, dò công thức sai.",[["Insert Function (fx)","Tìm hàm và xem từng đối số"],["Name Manager","Đặt tên vùng, ví dụ DM_ChienDich, để công thức dễ đọc"],["Trace Precedents","Xem công thức lấy số từ ô nào"],["Show Formulas (Ctrl + `)","Hiện toàn bộ công thức để kiểm tra"],["Evaluate Formula","Chạy từng bước công thức lồng nhau để tìm chỗ sai"],["Calculation Options","Để Automatic; nếu số không tự cập nhật thì kiểm tra ở đây"]],"Google Sheets: gõ = để có gợi ý hàm; View > Show > Formulas."],
+["Data","Xử lý dữ liệu thô và file lớn: lọc, xóa trùng, tách cột, kiểm soát nhập liệu, Power Query.",[["Filter (Ctrl + Shift + L)","Lọc theo chữ, số, ngày, màu"],["Sort","Sắp xếp nhiều cấp: kênh rồi ngày"],["Remove Duplicates","Xóa dòng trùng lặp"],["Text to Columns","Tách cột, đổi số và ngày dạng chữ thành giá trị thật"],["Data Validation","Tạo dropdown chọn kênh, chặn nhập sai"],["Get Data (Power Query)","Gộp nhiều file theo tháng, làm sạch một lần, bấm Refresh"],["Refresh All","Cập nhật Pivot và Query khi dữ liệu nguồn đổi"]],"Google Sheets: Data > Create a filter, Data > Data cleanup > Remove duplicates."],
+["Review","Kiểm tra và bảo vệ file trước khi gửi.",[["New Comment","Để lại ghi chú cho người xem"],["Protect Sheet","Khóa công thức, chỉ cho sửa ô nhập liệu"],["Spelling","Kiểm tra chính tả tiêu đề"]],"Google Sheets: Insert > Comment, Data > Protect sheets and ranges."],
+["View","Làm việc với file nhiều dòng: cố định tiêu đề, phóng to thu nhỏ, mở hai cửa sổ.",[["Freeze Panes","Cố định dòng tiêu đề khi cuộn 20.000 dòng"],["Zoom to Selection","Phóng vừa vùng đang chọn"],["New Window + Arrange All","Xem hai sheet cạnh nhau khi làm VLOOKUP"],["Gridlines","Ẩn lưới khi trình bày"]],"Google Sheets: View > Freeze."],
+["Tab theo ngữ cảnh","Chỉ hiện khi bấm vào Table, Pivot hoặc biểu đồ.",[["Table Design","Đổi tên Table, thêm dòng Total"],["PivotTable Analyze","Refresh, đổi nguồn, thêm Calculated Field, chèn Slicer"],["Chart Design","Đổi loại biểu đồ, Switch Row/Column, Select Data"],["Format (biểu đồ)","Tô màu, No Fill cho chuỗi ẩn khi vẽ Gantt"]],"Google Sheets: bấm vào biểu đồ > Edit chart."]
+];
+
+const K=[["Ctrl + T","Chuyển vùng dữ liệu thành Table"],["Ctrl + Shift + L","Bật, tắt Filter"],["Ctrl + mũi tên","Nhảy đến cuối vùng dữ liệu"],["Ctrl + Shift + mũi tên","Chọn đến cuối vùng dữ liệu"],["F4","Thêm $ để cố định ô khi viết công thức"],["Ctrl + H","Tìm và thay thế"],["Ctrl + Alt + V","Paste Special, chọn Values để dán giá trị"],["Ctrl + 1","Mở hộp Format Cells"],["Ctrl + ;","Nhập ngày hôm nay"],["Alt + =","Tự chèn SUM"],["Ctrl + D","Chép công thức ô trên xuống các ô đã chọn"],["Ctrl + `","Hiện, ẩn công thức"],["F2","Sửa ô đang chọn"],["Ctrl + Z / Ctrl + Y","Hoàn tác / làm lại"]];
+
+const E=[["#N/A","Hàm tra cứu không tìm thấy giá trị: mã có khoảng trắng, số dạng chữ, mã không có trong bảng.","TRIM mã, kiểm tra số dạng chữ, cố định bảng dò bằng $."],["#VALUE!","Tính toán với chữ, ví dụ cộng ô \"113000đ\".","Đổi chữ thành số bằng VALUE và SUBSTITUTE."],["#REF!","Ô tham chiếu đã bị xóa, hoặc số cột của VLOOKUP lớn hơn số cột bảng dò.","Sửa lại vùng tham chiếu, kiểm tra số cột."],["#DIV/0!","Chia cho 0 hoặc ô trống, ví dụ CPA của ngày không có đơn.","IFERROR(F2/J2, 0) hoặc IF(J2=0, \"\", F2/J2)."],["#NAME?","Gõ sai tên hàm, quên ngoặc kép quanh chữ, hoặc dùng hàm mà phiên bản Excel không có.","Kiểm tra chính tả, thêm ngoặc kép, dùng hàm thay thế."],["#SPILL!","FILTER, UNIQUE cần nhiều ô để trả kết quả nhưng vùng đó đang có dữ liệu.","Xóa dữ liệu trong vùng kết quả."],["#####","Cột quá hẹp, hoặc ngày âm.","Kéo rộng cột, kiểm tra phép trừ ngày."]];
+
+/* hero picker */
+const tb=$('tasks');
+tb.innerHTML=tasks.map((t,i)=>`<button type="button" id="t${i}" aria-pressed="false">${esc(t[0])}</button>`).join('');
+const pick=i=>{
+  const t=tasks[i];
+  tb.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+  $('rq').textContent=t[0];$('rfn').textContent=t[1];$('rf').textContent=t[2];$('rw').textContent=t[3];$('ra').textContent=t[4];
+  $('rl').href='#'+t[5];$('rl').textContent=t[5].startsWith('r-')?'Xem tab Insert':'Xem thẻ hàm chi tiết';
+  $('rl').dataset.t=t[5];
+};
+tb.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(+b.id.slice(1))});
+
+/* function cards */
+const groups=['Tất cả',...new Set(F.map(f=>f[0]))];
+let g='Tất cả';
+const slug=n=>'f-'+n.split(/[ ,+]/)[0].toUpperCase();
+const idmap={"Trừ ngày":"f-TRU","VALUE":"f-VALUE"};
+$('chips').innerHTML=groups.map((x,i)=>`<button type="button" class="chip" id="c${i}" aria-pressed="${i===0}">${esc(x)}</button>`).join('');
+const draw=()=>{
+  const q=$('q').value.trim().toLowerCase();
+  const list=F.filter(f=>(g==='Tất cả'||f[0]===g)&&(!q||f.join(' ').toLowerCase().includes(q)));
+  $('cards').innerHTML=list.length?list.map(f=>`<article class="fc" id="${idmap[f[1]]||slug(f[1])}"><div class="g">${esc(f[0])}</div><h3>${esc(f[1])}<span>Buổi ${f[6]}</span></h3><p><b>Dùng khi:</b> ${esc(f[2])}</p><pre>${esc(f[3])}</pre><p><b>Ví dụ:</b> ${esc(f[4])}</p><p class="w"><b>Lưu ý:</b> ${esc(f[5])}</p></article>`).join(''):'<p class="empty">Không có hàm nào khớp. Thử từ khóa khác, ví dụ "ngày" hoặc "tra cứu".</p>';
+};
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g=b.textContent;$('chips').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+$('q').addEventListener('input',draw);
+$('rl').addEventListener('click',e=>{
+  const t=$('rl').dataset.t;
+  if(t.startsWith('r-')){e.preventDefault();sel(1);$('ribbon').scrollIntoView({behavior:'smooth'});return}
+  if(!document.getElementById(t)){g='Tất cả';$('q').value='';$('chips').querySelectorAll('button').forEach((x,i)=>x.setAttribute('aria-pressed',i===0));draw()}
+  e.preventDefault();const el=document.getElementById(t);
+  document.querySelectorAll('.fc.hit').forEach(x=>x.classList.remove('hit'));
+  if(el){el.classList.add('hit');el.scrollIntoView({behavior:'smooth',block:'center'})}
+});
+
+/* charts */
+$('charts').innerHTML=C.map((c,i)=>`<article class="cc${i===C.length-1?' bad':''}"><svg viewBox="0 0 120 92" role="img" aria-label="${esc(c[0])}"><style>rect{fill:var(--mut);opacity:.55}.a{fill:var(--acc);opacity:1}.s{stroke:var(--acc)}.t{stroke:var(--line)}.d circle{fill:var(--acc)}</style>${c[4]}</svg><h3>${esc(c[0])}</h3><p><b>Dùng khi:</b> ${esc(c[1])}</p><p><b>Ví dụ:</b> ${esc(c[2])}</p><p class="x">${esc(c[3])}</p></article>`).join('');
+
+/* ribbon */
+$('tabs').innerHTML=R.map((r,i)=>`<button type="button" role="tab" id="tab${i}" aria-selected="false">${esc(r[0])}</button>`).join('');
+const sel=i=>{
+  $('tabs').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-selected',j===i));
+  const r=R[i];
+  $('panel').innerHTML=`<div><div class="when">Dùng tab ${esc(r[0])} khi: ${esc(r[1])}</div><p class="gs">${esc(r[3])}</p></div><div class="btns">${r[2].map(b=>`<div class="btn"><b>${esc(b[0])}</b><span>${esc(b[1])}</span></div>`).join('')}</div>`;
+};
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)sel(+b.id.slice(3))});
+$('tabs').addEventListener('keydown',e=>{const n=R.length,c=[...$('tabs').children].findIndex(b=>b.getAttribute('aria-selected')==='true');if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const k=(c+(e.key==='ArrowRight'?1:n-1))%n;sel(k);$('tab'+k).focus()}});
+
+/* tables */
+$('keys').innerHTML=K.map(k=>`<tr><td>${k[0].split(' / ').map(p=>p.split(' + ').map(x=>`<kbd>${esc(x)}</kbd>`).join(' + ')).join(' / ')}</td><td>${esc(k[1])}</td></tr>`).join('');
+$('errs').innerHTML=E.map(e=>`<tr><td>${esc(e[0])}</td><td>${esc(e[1])}</td><td>${esc(e[2])}</td></tr>`).join('');
+
+pick(1);draw();sel(4);
+addEventListener('claude:export',e=>e.detail.setRows('#cards',F.map(f=>({'Nhóm':f[0],'Hàm':f[1],'Dùng khi':f[2],'Cú pháp':f[3],'Ví dụ':f[4],'Lưu ý':f[5],'Buổi':String(f[6])}))));
+}
+</script>
+</body>
+</html>
